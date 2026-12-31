@@ -492,6 +492,34 @@
       color: var(--ink-muted);
     }
 
+    /* Compact link list inside cards */
+    .link-list {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .link-list li {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed #e6ecf2;
+    }
+    .link-list li:last-child { padding-bottom: 0; border-bottom: none; }
+    .link-list a {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .link-list a:hover { text-decoration: underline; }
+    .link-list span {
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
     /* Callout / Template */
     .callout {
       background: var(--surface);
@@ -582,6 +610,7 @@
       <a href="#physical">피지컬AI·월드모델</a>
       <a href="#template">기록 양식</a>
       <a href="#allsources">의과학 DB</a>
+      <a href="#student-hub">학습·임상 사이트</a>
     </div>
   </nav>
 
@@ -1204,6 +1233,73 @@
       </table>
     </div>
     <p class="lead">프리프린트(bioRxiv·medRxiv·arXiv)는 동료심사 전 자료로 별도 표기하고, 정식 출판 여부를 후속 확인합니다.</p>
+
+    <!-- 12. 의대생·한의대생·연구자 필수 사이트 (테마별) -->
+    <div class="sec-head" id="student-hub">
+      <h2><span class="sec-num">12</span>의대생 · 한의대생 · 연구자 필수 사이트 (테마별)</h2>
+      <p class="sec-desc">임상·학습·한의학 DB·약물·통계·데이터까지 자주 찾는 공식·표준 사이트 모음입니다.</p>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <div class="badges"><span class="badge">임상·가이드라인</span></div>
+        <h3>임상 의사결정 · 진료지침</h3>
+        <ul class="link-list">
+          <li><a href="https://www.uptodate.com/" target="_blank" rel="noopener">UpToDate ↗</a><span>근거중심 임상 의사결정 표준 레퍼런스</span></li>
+          <li><a href="https://bestpractice.bmj.com/" target="_blank" rel="noopener">BMJ Best Practice ↗</a><span>증상·질환별 진단·치료 요약</span></li>
+          <li><a href="https://www.dynamed.com/" target="_blank" rel="noopener">DynaMed ↗</a><span>임상 근거 빠른 조회</span></li>
+          <li><a href="https://www.nice.org.uk/guidance" target="_blank" rel="noopener">NICE Guidelines ↗</a><span>영국 국립 임상진료지침</span></li>
+          <li><a href="https://www.msdmanuals.com/ko/" target="_blank" rel="noopener">MSD 매뉴얼 (한국어판) ↗</a><span>무료 표준 의학 백과사전</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="badges"><span class="badge badge-teal">한의학·통합의학</span></div>
+        <h3>한의학 DB · 고전 · 임상지침</h3>
+        <ul class="link-list">
+          <li><a href="https://oasis.kiom.re.kr/" target="_blank" rel="noopener">OASIS 전통의학정보포털 ↗</a><span>KIOM 운영 한의 논문·특허·동향 DB</span></li>
+          <li><a href="https://mediclassics.kr/" target="_blank" rel="noopener">한의학고전DB (Mediclassics) ↗</a><span>동의보감·황제내경 등 원문 검색</span></li>
+          <li><a href="https://nikom.or.kr/nckm/" target="_blank" rel="noopener">국가한의임상정보포털 (NCKM) ↗</a><span>한의표준임상진료지침(CPG)</span></li>
+          <li><a href="https://nikom.or.kr/" target="_blank" rel="noopener">한국한의약진흥원 (NIKOM) ↗</a><span>한의약 정책·임상·표준화 정보</span></li>
+          <li><a href="https://www.skom.or.kr/" target="_blank" rel="noopener">대한한의학회 ↗</a><span>분과학회·학술지·학술대회 안내</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="badges"><span class="badge badge-amber">약물·분류·안전</span></div>
+        <h3>약물 정보 · 상호작용 · 분류체계</h3>
+        <ul class="link-list">
+          <li><a href="https://www.health.kr/" target="_blank" rel="noopener">약학정보원 (KPIC) ↗</a><span>국내 의약품 성분·식별·상호작용</span></li>
+          <li><a href="https://www.drugs.com/" target="_blank" rel="noopener">Drugs.com ↗</a><span>글로벌 약물·부작용·상호작용 조회</span></li>
+          <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK547852/" target="_blank" rel="noopener">NIH LiverTox ↗</a><span>약물·한약/천연물 간독성 참고 DB</span></li>
+          <li><a href="https://icd.who.int/" target="_blank" rel="noopener">WHO ICD-11 ↗</a><span>국제질병분류 (전통의학 장 포함)</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="badges"><span class="badge badge-indigo">기초·임상 학습</span></div>
+        <h3>교과서 · 영상 · 국시 안내</h3>
+        <ul class="link-list">
+          <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK430685/" target="_blank" rel="noopener">StatPearls (NCBI) ↗</a><span>무료 동료심사 의학 교과서</span></li>
+          <li><a href="https://radiopaedia.org/" target="_blank" rel="noopener">Radiopaedia ↗</a><span>영상의학 증례·해부 학습 플랫폼</span></li>
+          <li><a href="https://www.osmosis.org/" target="_blank" rel="noopener">Osmosis ↗</a><span>시각화된 병태생리·임상 학습</span></li>
+          <li><a href="https://www.medscape.com/" target="_blank" rel="noopener">Medscape ↗</a><span>의학 뉴스·증례·전문가 해설</span></li>
+          <li><a href="https://www.kuksiwon.or.kr/" target="_blank" rel="noopener">국시원 ↗</a><span>의사·한의사 국가시험 공식 안내</span></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <div class="badges"><span class="badge badge-slate">통계·데이터·논문</span></div>
+        <h3>연구 방법 · 공개 코호트 · 서지관리</h3>
+        <ul class="link-list">
+          <li><a href="https://www.equator-network.org/" target="_blank" rel="noopener">EQUATOR Network ↗</a><span>CONSORT·PRISMA·STROBE 보고 지침</span></li>
+          <li><a href="https://posit.co/" target="_blank" rel="noopener">R / Posit ↗</a><span>의학통계·생존분석·종단분석 표준 도구</span></li>
+          <li><a href="https://www.zotero.org/" target="_blank" rel="noopener">Zotero ↗</a><span>무료 논문·참고문헌 관리</span></li>
+          <li><a href="https://survey.keis.or.kr/klosa/klosa01.jsp" target="_blank" rel="noopener">KLoSA 고령화연구패널조사 ↗</a><span>한국 고령자 종단 공개 데이터</span></li>
+          <li><a href="https://www.cdc.gov/nchs/nhanes/" target="_blank" rel="noopener">CDC NHANES ↗</a><span>미국 국민건강영양조사 공개 데이터</span></li>
+        </ul>
+      </article>
+    </div>
 
     <footer>
       <span>이 페이지는 공개 동향을 요약한 트렌드 센싱 자료이며, 특정 연구계획이나 의학적 권고를 담고 있지 않습니다.</span>
