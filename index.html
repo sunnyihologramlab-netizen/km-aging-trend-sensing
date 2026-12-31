@@ -565,6 +565,79 @@
       color: #102a43;
     }
     .exec-opinion strong { color: var(--navy); }
+    .exec-history {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px dashed #cbd5e1;
+    }
+    .exec-history-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .exec-history-head h3 {
+      margin: 0;
+      font-size: 14px;
+      color: var(--navy);
+    }
+    .exec-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #fff;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .exec-item summary {
+      cursor: pointer;
+      list-style: none;
+      padding: 11px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .exec-item summary::-webkit-details-marker { display: none; }
+    .exec-item[open] summary {
+      background: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .exec-item-body {
+      padding: 14px 16px;
+      font-size: 13.2px;
+      line-height: 1.55;
+      color: #334155;
+    }
+    .exec-pager {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .exec-pager button {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #334155;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .exec-pager button.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .exec-pager button:disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
     @media (max-width: 640px) {
       .exec-card { padding: 18px 16px; }
     }
@@ -761,6 +834,18 @@
             </tr>
           </tbody>
         </table>
+      </div>
+
+      <div class="exec-history">
+        <div class="exec-history-head">
+          <h3>지난 주간 인사이트 아카이브 (5주 단위 페이지)</h3>
+          <span class="badge badge-slate" id="execHistCount">누적 0건 · 첫 주 운영 중</span>
+        </div>
+        <div id="execHistList">
+          <!-- 매주 월요일 09:00 갱신 시 이전 주차가 <details class="exec-item"> 형태로 맨 위에 누적됩니다. -->
+          <div style="font-size:12.8px;color:#64748b;padding:10px 2px;">다음 주 월요일(2027-01-04) 첫 갱신 때 <strong>2026년 12월 5주차</strong>가 이곳으로 접혀 내려오고, 새 주차 브리프가 맨 위에 펼쳐집니다.</div>
+        </div>
+        <div class="exec-pager" id="execPager" style="display:none;"></div>
       </div>
     </section>
 
@@ -1604,5 +1689,45 @@
     }, { passive: true });
     toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   </script>
+<script>
+(function(){
+  const perPage = 5;
+  const list = document.getElementById('execHistList');
+  const pager = document.getElementById('execPager');
+  const counter = document.getElementById('execHistCount');
+  if (!list || !pager) return;
+  const items = Array.from(list.querySelectorAll('details.exec-item'));
+  if (items.length === 0) return;
+  let page = 1;
+  const totalPages = Math.ceil(items.length / perPage);
+  if (counter) counter.textContent = `누적 ${items.length}주 · 페이지 ${page}/${totalPages}`;
+  function render(){
+    items.forEach((el, idx) => {
+      const p = Math.floor(idx / perPage) + 1;
+      el.style.display = (p === page) ? '' : 'none';
+    });
+    if (counter) counter.textContent = `누적 ${items.length}주 · 페이지 ${page}/${totalPages}`;
+    if (totalPages <= 1) { pager.style.display = 'none'; return; }
+    pager.style.display = 'flex';
+    pager.innerHTML = '';
+    const prev = document.createElement('button');
+    prev.textContent = '이전'; prev.disabled = page === 1;
+    prev.onclick = () => { page--; render(); };
+    pager.appendChild(prev);
+    for (let i = 1; i <= totalPages; i++){
+      const b = document.createElement('button');
+      b.textContent = i;
+      if (i === page) b.className = 'active';
+      b.onclick = () => { page = i; render(); };
+      pager.appendChild(b);
+    }
+    const next = document.createElement('button');
+    next.textContent = '다음'; next.disabled = page === totalPages;
+    next.onclick = () => { page++; render(); };
+    pager.appendChild(next);
+  }
+  render();
+})();
+</script>
 </body>
 </html>
