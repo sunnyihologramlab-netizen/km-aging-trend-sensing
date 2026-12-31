@@ -355,6 +355,63 @@
       color: #8293a5;
       pointer-events: none;
     }
+    .page-size-select {
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 7px 12px;
+      outline: none;
+      cursor: pointer;
+    }
+    .page-size-select:focus { border-color: var(--accent); }
+    .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 280px;
+      justify-content: flex-end;
+    }
+    .archive-row-title {
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 13.5px;
+      margin-bottom: 2px;
+    }
+    .archive-row-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+    .pagination-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .page-btns { display: flex; align-items: center; gap: 6px; }
+    .page-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      min-width: 32px;
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .page-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+    .page-btn.active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .empty-state {
       display: none;
       text-align: center;
@@ -577,163 +634,103 @@
         <button class="filter-btn" type="button" data-filter="aging">노화·한의·재활 6</button>
         <button class="filter-btn" type="button" data-filter="world">월드모델·돌봄로봇 5</button>
       </div>
-      <div class="search-box">
-        <span class="search-icon" aria-hidden="true">⌕</span>
-        <input type="search" id="archiveSearch" placeholder="제목·키워드·식별자 검색…" aria-label="아카이브 검색">
+      <div class="toolbar-right">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+          <input type="search" id="archiveSearch" placeholder="키워드·식별자 검색…" aria-label="아카이브 키워드 검색">
+        </div>
+        <select class="page-size-select" id="pageSize" aria-label="페이지당 표시 개수">
+          <option value="5" selected>5개씩 보기</option>
+          <option value="10">10개씩 보기</option>
+        </select>
       </div>
     </div>
 
-    <div class="grid" id="archiveGrid">
-      <!-- Aging / TCM 6 -->
-      <article class="card archive-card" data-group="aging">
-        <div class="badges">
-          <span class="badge badge-teal">한의 중재</span>
-          <span class="badge">로봇·디지털</span>
-          <span class="badge badge-slate">메타분석</span>
-        </div>
-        <h3>뇌졸중 상지 재활 침+로봇 메타분석</h3>
-        <p>Frontiers in Neurology · RCT 14편 934명 · FMA-UE +8.82, MBI +8.86 · GRADE 매우 낮음</p>
-        <div class="card-foot">
-          <span class="date-tag">2026-12-28</span>
-          <a class="btn-link" href="https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2026.1879063/abstract" target="_blank" rel="noopener">원문 보기 ↗</a>
-        </div>
-      </article>
-
-      <article class="card archive-card" data-group="aging">
-        <div class="badges">
-          <span class="badge">노화측정</span>
-          <span class="badge badge-teal">한의 중재</span>
-          <span class="badge badge-slate">모집 중</span>
-        </div>
-        <h3>무릎 관절경 후 정량 초음파 한양방 협진 RCT</h3>
-        <p>ClinicalTrials.gov · NCT08009651 · 목표 75명 · 모집 중</p>
-        <div class="card-foot">
-          <span class="date-tag">2026-12-31 확인</span>
-          <a class="btn-link" href="https://clinicaltrials.gov/study/NCT08009651" target="_blank" rel="noopener">원문 보기 ↗</a>
-        </div>
-      </article>
-
-      <article class="card archive-card" data-group="aging">
-        <div class="badges">
-          <span class="badge">악력·근력 회복</span>
-          <span class="badge badge-slate">임상시험</span>
-        </div>
-        <h3>입원 후 고령자 감독형 운동 SHAPE</h3>
-        <p>ClinicalTrials.gov · NCT07982468 · 225명 · 악력 2차 지표</p>
-        <div class="card-foot">
-          <span class="date-tag">2026-12-31 확인</span>
-          <a class="btn-link" href="https://clinicaltrials.gov/study/NCT07982468" target="_blank" rel="noopener">원문 보기 ↗</a>
-        </div>
-      </article>
-
-      <article class="card archive-card" data-group="aging">
-        <div class="badges">
-          <span class="badge">노화측정</span>
-          <span class="badge">근력 회복</span>
-          <span class="badge badge-slate">결과 미공개</span>
-        </div>
-        <h3>전노쇠 복합운동 (PRIMEX-FALLS)</h3>
-        <p>ClinicalTrials.gov · NCT08010184 · 140명 · 완료, 결과 미공개</p>
-        <div class="card-foot">
-          <span class="date-tag">2026-12-31 확인</span>
-          <a class="btn-link" href="https://clinicaltrials.gov/study/NCT08010184" target="_blank" rel="noopener">원문 보기 ↗</a>
-        </div>
-      </article>
-
-      <article class="card archive-card" data-group="aging">
-        <div class="badges">
-          <span class="badge">악력</span>
-          <span class="badge badge-teal">한의 중재</span>
-          <span class="badge badge-slate">메타분석</span>
-        </div>
-        <h3>He et al. PeerJ 2026 중국 전통운동 메타분석</h3>
-        <p>12편 1,205명 · 악력 g=0.15 (95% CI 0.02–0.28) · 중재 후 추적 없음</p>
-        <div class="card-foot">
-          <span class="date-tag">2026-12-22</span>
-          <a class="btn-link" href="https://doi.org/10.7717/peerj.22070" target="_blank" rel="noopener">원문 보기 ↗</a>
-        </div>
-      </article>
-
-      <article class="card archive-card" data-group="aging">
-        <div class="badges">
-          <span class="badge">노화측정·평가</span>
-          <span class="badge badge-slate">이론논문</span>
-        </div>
-        <h3>Vider Frontiers in Aging 2026 회복능력 이론</h3>
-        <p>회복능력·에너지 회복 가설 개념틀 제시 · 실증 데이터 없음</p>
-        <div class="card-foot">
-          <span class="date-tag">2026-12-11</span>
-          <a class="btn-link" href="https://doi.org/10.3389/fragi.2026.1982238" target="_blank" rel="noopener">원문 보기 ↗</a>
-        </div>
-      </article>
-
-      <!-- World Models / Embodied Healthcare 5 -->
-      <article class="card archive-card" data-group="world">
-        <div class="badges">
-          <span class="badge badge-indigo">월드모델(로봇 두뇌)</span>
-          <span class="badge badge-slate">오픈 가중치</span>
-        </div>
-        <h3>NVIDIA Cosmos 3 — 옴니모달 월드 파운데이션 모델</h3>
-        <p>Reasoner(VLM 추론) + Generator(물리 기반 영상·행동 생성) 단일 MoT 구조 · Nano 16B / Super 64B · OpenMDW-1.1 공개</p>
-        <div class="card-foot">
-          <span class="date-tag">2026-06</span>
-          <a class="btn-link" href="https://research.nvidia.com/labs/cosmos-lab/cosmos3/" target="_blank" rel="noopener">프로젝트 보기 ↗</a>
-        </div>
-      </article>
-
-      <article class="card archive-card" data-group="world">
-        <div class="badges">
-          <span class="badge badge-indigo">월드모델(로봇 두뇌)</span>
-          <span class="badge badge-slate">잠재공간 예측</span>
-        </div>
-        <h3>Meta V-JEPA 2 — 비디오 기반 행동 계획 월드모델</h3>
-        <p>영상 100만 시간 사전학습 + 로봇 데이터 62시간 추가 학습 · 픽셀 대신 압축 특징 예측으로 새 환경 pick-and-place 65~80% 달성</p>
-        <div class="card-foot">
-          <span class="date-tag">2025-06</span>
-          <a class="btn-link" href="https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/" target="_blank" rel="noopener">원문 보기 ↗</a>
-        </div>
-      </article>
-
-      <article class="card archive-card" data-group="world">
-        <div class="badges">
-          <span class="badge badge-indigo">월드모델(로봇 두뇌)</span>
-          <span class="badge badge-slate">물리 정합성·벤치마크</span>
-        </div>
-        <h3>ABot-PhysWorld — 물리 법칙 정렬 조작 월드모델</h3>
-        <p>arXiv:2603.23376 · 14B DiT + Diffusion-DPO로 비물리적 움직임 억제 · 제로샷 평가 벤치마크 EZSbench 제안</p>
-        <div class="card-foot">
-          <span class="date-tag">2026-03-20</span>
-          <a class="btn-link" href="https://arxiv.org/abs/2603.23376" target="_blank" rel="noopener">arXiv 보기 ↗</a>
-        </div>
-      </article>
-
-      <article class="card archive-card" data-group="world">
-        <div class="badges">
-          <span class="badge badge-indigo">돌봄로봇·안전</span>
-          <span class="badge badge-slate">실환경 검증</span>
-        </div>
-        <h3>E²-CARE — 맥락 인식 안전 돌봄 로봇 프레임워크</h3>
-        <p>arXiv:2606.28592 (Cornell) · 사람·로봇·환경을 3D 동적 장면 그래프로 통합해 가정 돌봄 작업의 안전 제약을 실시간 합성</p>
-        <div class="card-foot">
-          <span class="date-tag">2026-06</span>
-          <a class="btn-link" href="https://arxiv.org/abs/2606.28592" target="_blank" rel="noopener">arXiv 보기 ↗</a>
-        </div>
-      </article>
-
-      <article class="card archive-card" data-group="world">
-        <div class="badges">
-          <span class="badge badge-teal">한의·경혈</span>
-          <span class="badge badge-indigo">체화 헬스케어</span>
-        </div>
-        <h3>HMR-1 — VLM 기반 계층형 경혈 마사지 로봇</h3>
-        <p>arXiv:2603.08817 · MedMassage-12K(12,190장·174K QA) 구축 · 경혈 위치 파악 IoU=0.5 81.42% (GPT-4o 0.07% 대비)</p>
-        <div class="card-foot">
-          <span class="date-tag">2026-03-09</span>
-          <a class="btn-link" href="https://arxiv.org/abs/2603.08817" target="_blank" rel="noopener">arXiv 보기 ↗</a>
-        </div>
-      </article>
+    <div class="table-wrap" style="margin-bottom:8px;">
+      <table id="archiveTable">
+        <thead>
+          <tr>
+            <th style="width:108px;">날짜</th>
+            <th style="width:165px;">분야</th>
+            <th>제목 · 핵심 요약</th>
+            <th style="width:102px;">원문</th>
+          </tr>
+        </thead>
+        <tbody id="archiveBody">
+          <tr class="archive-row" data-group="aging">
+            <td class="date-tag">2026-12-28</td>
+            <td><div class="badges"><span class="badge badge-teal">한의 중재</span><span class="badge">로봇·디지털</span></div></td>
+            <td><div class="archive-row-title">뇌졸중 상지 재활 침+로봇 메타분석</div><div class="archive-row-sub">Frontiers in Neurology · RCT 14편 934명 · FMA-UE +8.82, MBI +8.86 · GRADE 매우 낮음</div></td>
+            <td><a class="btn-link" href="https://www.frontiersin.org/journals/neurology/articles/10.3389/fneur.2026.1879063/abstract" target="_blank" rel="noopener">원문 ↗</a></td>
+          </tr>
+          <tr class="archive-row" data-group="aging">
+            <td class="date-tag">2026-12-31</td>
+            <td><div class="badges"><span class="badge">노화측정</span><span class="badge badge-teal">한의 중재</span></div></td>
+            <td><div class="archive-row-title">무릎 관절경 후 정량 초음파 한양방 협진 RCT</div><div class="archive-row-sub">ClinicalTrials.gov · NCT08009651 · 목표 75명 · 모집 중</div></td>
+            <td><a class="btn-link" href="https://clinicaltrials.gov/study/NCT08009651" target="_blank" rel="noopener">원문 ↗</a></td>
+          </tr>
+          <tr class="archive-row" data-group="aging">
+            <td class="date-tag">2026-12-31</td>
+            <td><div class="badges"><span class="badge">악력·근력 회복</span></div></td>
+            <td><div class="archive-row-title">입원 후 고령자 감독형 운동 SHAPE</div><div class="archive-row-sub">ClinicalTrials.gov · NCT07982468 · 225명 · 악력 2차 지표</div></td>
+            <td><a class="btn-link" href="https://clinicaltrials.gov/study/NCT07982468" target="_blank" rel="noopener">원문 ↗</a></td>
+          </tr>
+          <tr class="archive-row" data-group="aging">
+            <td class="date-tag">2026-12-31</td>
+            <td><div class="badges"><span class="badge">노화측정</span><span class="badge badge-slate">결과 미공개</span></div></td>
+            <td><div class="archive-row-title">전노쇠 복합운동 (PRIMEX-FALLS)</div><div class="archive-row-sub">ClinicalTrials.gov · NCT08010184 · 140명 · 완료, 결과 미공개</div></td>
+            <td><a class="btn-link" href="https://clinicaltrials.gov/study/NCT08010184" target="_blank" rel="noopener">원문 ↗</a></td>
+          </tr>
+          <tr class="archive-row" data-group="aging">
+            <td class="date-tag">2026-12-22</td>
+            <td><div class="badges"><span class="badge">악력</span><span class="badge badge-teal">한의 중재</span></div></td>
+            <td><div class="archive-row-title">He et al. PeerJ 2026 중국 전통운동 메타분석</div><div class="archive-row-sub">12편 1,205명 · 악력 g=0.15 (95% CI 0.02–0.28) · 중재 후 추적 없음</div></td>
+            <td><a class="btn-link" href="https://doi.org/10.7717/peerj.22070" target="_blank" rel="noopener">원문 ↗</a></td>
+          </tr>
+          <tr class="archive-row" data-group="aging">
+            <td class="date-tag">2026-12-11</td>
+            <td><div class="badges"><span class="badge">노화측정·평가</span><span class="badge badge-slate">이론논문</span></div></td>
+            <td><div class="archive-row-title">Vider Frontiers in Aging 2026 회복능력 이론</div><div class="archive-row-sub">회복능력·에너지 회복 가설 개념틀 제시 · 실증 데이터 없음</div></td>
+            <td><a class="btn-link" href="https://doi.org/10.3389/fragi.2026.1982238" target="_blank" rel="noopener">원문 ↗</a></td>
+          </tr>
+          <tr class="archive-row" data-group="world">
+            <td class="date-tag">2026-06</td>
+            <td><div class="badges"><span class="badge badge-indigo">월드모델</span><span class="badge badge-slate">오픈 가중치</span></div></td>
+            <td><div class="archive-row-title">NVIDIA Cosmos 3 — 옴니모달 월드 파운데이션 모델</div><div class="archive-row-sub">Reasoner(VLM 추론) + Generator(영상·행동 생성) 단일 MoT 구조 · 16B/64B · OpenMDW-1.1</div></td>
+            <td><a class="btn-link" href="https://research.nvidia.com/labs/cosmos-lab/cosmos3/" target="_blank" rel="noopener">원문 ↗</a></td>
+          </tr>
+          <tr class="archive-row" data-group="world">
+            <td class="date-tag">2025-06</td>
+            <td><div class="badges"><span class="badge badge-indigo">월드모델</span><span class="badge badge-slate">잠재공간 예측</span></div></td>
+            <td><div class="archive-row-title">Meta V-JEPA 2 — 비디오 기반 행동 계획 월드모델</div><div class="archive-row-sub">영상 100만 시간 + 로봇 데이터 62시간 · 새 환경 pick-and-place 65~80%</div></td>
+            <td><a class="btn-link" href="https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/" target="_blank" rel="noopener">원문 ↗</a></td>
+          </tr>
+          <tr class="archive-row" data-group="world">
+            <td class="date-tag">2026-03-20</td>
+            <td><div class="badges"><span class="badge badge-indigo">월드모델</span><span class="badge badge-slate">물리 정합성</span></div></td>
+            <td><div class="archive-row-title">ABot-PhysWorld — 물리 법칙 정렬 조작 월드모델</div><div class="archive-row-sub">arXiv:2603.23376 · 14B DiT + Diffusion-DPO · 제로샷 벤치마크 EZSbench 제안</div></td>
+            <td><a class="btn-link" href="https://arxiv.org/abs/2603.23376" target="_blank" rel="noopener">arXiv ↗</a></td>
+          </tr>
+          <tr class="archive-row" data-group="world">
+            <td class="date-tag">2026-06</td>
+            <td><div class="badges"><span class="badge badge-indigo">돌봄로봇</span><span class="badge badge-slate">실환경 검증</span></div></td>
+            <td><div class="archive-row-title">E²-CARE — 맥락 인식 안전 돌봄 로봇 프레임워크</div><div class="archive-row-sub">arXiv:2606.28592 (Cornell) · 3D 동적 장면 그래프 기반 가정 돌봄 안전 제약 실시간 합성</div></td>
+            <td><a class="btn-link" href="https://arxiv.org/abs/2606.28592" target="_blank" rel="noopener">arXiv ↗</a></td>
+          </tr>
+          <tr class="archive-row" data-group="world">
+            <td class="date-tag">2026-03-09</td>
+            <td><div class="badges"><span class="badge badge-teal">한의·경혈</span><span class="badge badge-indigo">체화 헬스케어</span></div></td>
+            <td><div class="archive-row-title">HMR-1 — VLM 기반 계층형 경혈 마사지 로봇</div><div class="archive-row-sub">arXiv:2603.08817 · MedMassage-12K · 경혈 위치 파악 IoU=0.5 81.42% (GPT-4o 0.07%)</div></td>
+            <td><a class="btn-link" href="https://arxiv.org/abs/2603.08817" target="_blank" rel="noopener">arXiv ↗</a></td>
+          </tr>
+        </tbody>
+      </table>
     </div>
     <div class="empty-state" id="emptyState">검색 조건에 맞는 기록이 없습니다.</div>
+    <div class="pagination-bar" id="paginationBar">
+      <span id="pageInfo"></span>
+      <div class="page-btns" id="pageBtns"></div>
+    </div>
 
     <!-- 4. 데이터 출처 · PubMed 연동 -->
     <div class="sec-head" id="sources">
@@ -974,24 +971,65 @@
   <button class="to-top" id="toTop" type="button" aria-label="맨 위로 이동">↑</button>
 
   <script>
-    // Archive filter & search
+    // Archive filter, search & pagination (5 / 10 per page)
     const filterBtns = document.querySelectorAll('.filter-btn');
-    const cards = document.querySelectorAll('.archive-card');
+    const rows = [...document.querySelectorAll('.archive-row')];
     const searchInput = document.getElementById('archiveSearch');
+    const pageSizeSelect = document.getElementById('pageSize');
+    const archiveTableWrap = document.getElementById('archiveTable').parentElement;
     const emptyState = document.getElementById('emptyState');
-    let currentFilter = 'all';
+    const paginationBar = document.getElementById('paginationBar');
+    const pageInfo = document.getElementById('pageInfo');
+    const pageBtns = document.getElementById('pageBtns');
 
-    function applyFilter() {
+    let currentFilter = 'all';
+    let currentPage = 1;
+
+    function renderArchive() {
       const q = (searchInput.value || '').trim().toLowerCase();
-      let visible = 0;
-      cards.forEach(card => {
-        const matchGroup = currentFilter === 'all' || card.dataset.group === currentFilter;
-        const matchText = !q || card.textContent.toLowerCase().includes(q);
-        const show = matchGroup && matchText;
-        card.style.display = show ? '' : 'none';
-        if (show) visible++;
+      const pageSize = parseInt(pageSizeSelect.value, 10) || 5;
+      const matched = rows.filter(row => {
+        const matchGroup = currentFilter === 'all' || row.dataset.group === currentFilter;
+        const matchText = !q || row.textContent.toLowerCase().includes(q);
+        return matchGroup && matchText;
       });
-      emptyState.style.display = visible === 0 ? 'block' : 'none';
+
+      const total = matched.length;
+      const totalPages = Math.max(1, Math.ceil(total / pageSize));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      rows.forEach(r => r.style.display = 'none');
+      if (total === 0) {
+        archiveTableWrap.style.display = 'none';
+        emptyState.style.display = 'block';
+        paginationBar.style.display = 'none';
+        return;
+      }
+
+      archiveTableWrap.style.display = '';
+      emptyState.style.display = 'none';
+      paginationBar.style.display = 'flex';
+
+      const start = (currentPage - 1) * pageSize;
+      const end = Math.min(start + pageSize, total);
+      matched.slice(start, end).forEach(r => r.style.display = '');
+      pageInfo.textContent = `총 ${total}건 중 ${start + 1}–${end}건 표시 (${currentPage}/${totalPages} 페이지)`;
+
+      pageBtns.innerHTML = '';
+      const mkBtn = (label, page, disabled, active) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'page-btn' + (active ? ' active' : '');
+        b.textContent = label;
+        b.disabled = disabled;
+        b.addEventListener('click', () => { currentPage = page; renderArchive(); });
+        return b;
+      };
+      pageBtns.appendChild(mkBtn('‹', currentPage - 1, currentPage === 1, false));
+      for (let p = 1; p <= totalPages; p++) {
+        pageBtns.appendChild(mkBtn(String(p), p, false, p === currentPage));
+      }
+      pageBtns.appendChild(mkBtn('›', currentPage + 1, currentPage === totalPages, false));
     }
 
     filterBtns.forEach(btn => {
@@ -999,10 +1037,13 @@
         filterBtns.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         currentFilter = btn.dataset.filter;
-        applyFilter();
+        currentPage = 1;
+        renderArchive();
       });
     });
-    searchInput.addEventListener('input', applyFilter);
+    searchInput.addEventListener('input', () => { currentPage = 1; renderArchive(); });
+    pageSizeSelect.addEventListener('change', () => { currentPage = 1; renderArchive(); });
+    renderArchive();
 
     // Active nav highlight on scroll
     const navLinks = document.querySelectorAll('.nav-inner a');
