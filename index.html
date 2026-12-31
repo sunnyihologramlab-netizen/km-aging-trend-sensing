@@ -492,6 +492,82 @@
       color: var(--ink-muted);
     }
 
+    /* Executive Insight Banner */
+    .exec-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fbfe 100%);
+      border: 1px solid #c9d8e8;
+      border-top: 4px solid #0e2438;
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: 0 8px 26px rgba(14, 36, 56, 0.08);
+      margin-top: 28px;
+    }
+    .exec-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e3ebf3;
+      margin-bottom: 18px;
+    }
+    .exec-header h2 {
+      margin: 0;
+      font-size: 20px;
+      color: var(--navy);
+      letter-spacing: -0.015em;
+    }
+    .exec-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .exec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .exec-block {
+      background: #fff;
+      border: 1px solid #e1e8f0;
+      border-radius: 12px;
+      padding: 15px 16px;
+    }
+    .exec-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .exec-block h4 {
+      margin: 0 0 6px;
+      font-size: 14.5px;
+      color: var(--navy);
+    }
+    .exec-block p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: #334155;
+    }
+    .exec-opinion {
+      margin-top: 14px;
+      background: #eef5fa;
+      border: 1px solid #cfe0ee;
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 13.8px;
+      line-height: 1.6;
+      color: #102a43;
+    }
+    .exec-opinion strong { color: var(--navy); }
+    @media (max-width: 640px) {
+      .exec-card { padding: 18px 16px; }
+    }
     /* Compact link list inside cards */
     .link-list {
       list-style: none;
@@ -599,9 +675,10 @@
 
   <nav class="top-nav" aria-label="주요 섹션 이동">
     <div class="nav-inner">
+      <a href="#executive" class="active">인사이트</a>
       <a href="#system">축적 체계</a>
       <a href="#fields">분야</a>
-      <a href="#archive" class="active">아카이브</a>
+      <a href="#archive">아카이브</a>
       <a href="#sources">데이터 출처</a>
       <a href="#institutes">글로벌 기관</a>
       <a href="#standard">표준화(한의·AI)</a>
@@ -615,6 +692,46 @@
   </nav>
 
   <main class="container">
+
+    <!-- Executive Insight (주간 갱신) -->
+    <section class="exec-card" id="executive" style="scroll-margin-top: 72px;">
+      <div class="exec-header">
+        <h2>Executive Insight — 주간 종합 브리프</h2>
+        <div class="exec-meta">
+          <span class="badge badge-indigo">2026년 12월 5주차</span>
+          <span class="badge">누적 18건 분석</span>
+          <span class="badge badge-slate">주 1회 갱신 · 매주 월요일</span>
+        </div>
+      </div>
+
+      <div class="exec-grid">
+        <div class="exec-block">
+          <div class="exec-label">서론 · Introduction</div>
+          <h4>측정에서 ‘지속되는 회복’으로 이동하는 2026년 노화 연구</h4>
+          <p>2026년 말 기준 노화·전통의학·피지컬AI·노화치료 네 축의 누적 기록 18건을 종합하면, 각 분야가 공통으로 <strong>“한 시점의 수치 개선을 넘어 기능 회복이 얼마나 오래 유지되는지 정량화하는 기준”</strong>을 찾기 시작했습니다. 개별 도구는 많지만 다영역 회복을 묶어 판정하는 국제 표준은 아직 비어 있습니다.</p>
+        </div>
+
+        <div class="exec-block">
+          <div class="exec-label">본론 · Body</div>
+          <h4>4개 축에서 동시에 나타난 핵심 신호</h4>
+          <p><strong>① 노화 표준지표:</strong> Stanford·Buck <em>THRIVE</em>(최대 $34.5M)가 FDA급 내재역량(IC) 점수 개발에 착수했고, USC는 혈액 기반 난소 노화 시계를 공개했습니다.<br>
+          <strong>② 전통·통합의학:</strong> UCI의 전침 RCT(인지·바이오마커)와 중국 전통운동 메타분석(악력 g=0.15)이 가능성을 보였으나, 추적 기간과 표준 평가 지표가 부족합니다.<br>
+          <strong>③ 노화치료:</strong> Harvard(Sinclair)·Life Bio의 <em>ER-100</em>이 첫 인체 임상 1상에 투여를 시작한 반면, 세놀리틱 대표주자 Unity는 철수해 중개 난이도가 드러났습니다.<br>
+          <strong>④ 로봇 월드모델:</strong> <em>Cosmos 3</em>·<em>V-JEPA 2</em>·<em>ABot-PhysWorld</em>가 물리 기반 추론·행동을 통합하고 있으며, 돌봄(<em>E²-CARE</em>)·경혈(<em>HMR-1</em>)로 확장 중입니다.</p>
+        </div>
+
+        <div class="exec-block">
+          <div class="exec-label">결론 · Conclusion</div>
+          <h4>빈자리는 ‘다영역 평가 기준’과 ‘물리·임상 검증’의 교차점</h4>
+          <p>전통의학의 임상 효과는 이질성이 크고(GRADE 낮음·추적 부재), 로봇 월드모델과 노화치료는 실제 고령자 환경에서의 <strong>장기 안전성·재현성 평가 체계</strong>가 아직 초기 단계입니다. 따라서 개별 중재 자체보다 <strong>다영역 기능 회복을 객관적으로 판정·예측하는 평가 프레임워크</strong>가 향후 2~3년 연구·표준화 모두에서 가장 큰 파급력을 가집니다.</p>
+        </div>
+      </div>
+
+      <div class="exec-opinion">
+        <strong>종합 의견 (Weekly Takeaway):</strong>
+        2026년 마지막 주 흐름은 분명합니다. <strong>“임상 근거(전통·통합의학) + 표준 지표(IC·노쇠) + 예측 두뇌(월드모델)”</strong>를 따로 떼어 보면 각자 한계가 크지만, 한 사람의 장기 기능 회복 궤적 위에서 하나로 연결할 때 차별화된 연구 포지션이 만들어집니다. 다음 주 점검에서는 <code>NCT08010184</code> 결과 공개 여부, <code>ER-100</code> 임상 1상 경과, 그리고 신규 <code>cs.RO</code>·<code>PubMed</code> 문헌을 우선 확인합니다.
+      </div>
+    </section>
 
     <!-- 1. 축적 체계 -->
     <div class="sec-head" id="system">
