@@ -275,6 +275,9 @@
     }
     .badge-teal { background: var(--teal-soft); color: var(--teal); }
     .badge-indigo { background: var(--indigo-soft); color: var(--indigo); }
+    .badge-green { background: #e6f6ec; color: #166534; }
+    .badge-amber { background: #fef3c7; color: #92400e; }
+    .badge-rose { background: #fee2e2; color: #991b1b; }
     .badge-slate { background: #edf1f5; color: #475569; }
 
     /* Buttons / Links */
@@ -558,9 +561,10 @@
       <p class="hero-sub">노화·한의학·재활 동향과 로봇의 두뇌가 되는 월드모델·피지컬AI·표준화 흐름을 기간별·분야별로 축적하는 공개 아카이브입니다.</p>
       <div class="stats-row">
         <span class="stat-pill">기준일 <strong>2026-12-31</strong></span>
-        <span class="stat-pill">누적 기록 <strong>11건</strong></span>
+        <span class="stat-pill">누적 기록 <strong>14건</strong></span>
         <span class="stat-pill">노화·한의·재활 <strong>6건</strong></span>
         <span class="stat-pill">월드모델·돌봄로봇 <strong>5건</strong></span>
+        <span class="stat-pill">노화치료·임상 <strong>3건</strong></span>
       </div>
     </div>
   </header>
@@ -573,6 +577,8 @@
       <a href="#sources">출처·PubMed</a>
       <a href="#china">중국 한의대</a>
       <a href="#standard">표준화(한의·AI)</a>
+      <a href="#aging-metrics">노화 표준지표</a>
+      <a href="#longevity-tx">노화치료 현황</a>
       <a href="#physical">피지컬AI·월드모델</a>
       <a href="#template">기록 양식</a>
       <a href="#allsources">의과학 DB</a>
@@ -617,6 +623,8 @@
           <tr><td><strong>한의 중재</strong></td><td>침, 협진, 전통운동, 경혈 인식</td><td>침+로봇, 협진 RCT, 전통운동, 경혈 마사지 로봇</td></tr>
           <tr><td><strong>로봇·디지털</strong></td><td>재활·돌봄 로봇, 정량 측정</td><td>침+로봇, 정량 초음파, E²-CARE</td></tr>
           <tr><td><strong>월드모델(로봇 두뇌)</strong></td><td>예측·추론·행동 통합, 물리 정합성, 안전 제어</td><td>Cosmos 3, V-JEPA 2, ABot-PhysWorld, E²-CARE, HMR-1</td></tr>
+          <tr><td><strong>노화 표준지표</strong></td><td>WHO ICOPE, Fried, CFS, AWGS</td><td>7번 섹션 참조</td></tr>
+          <tr><td><strong>노화치료·역노화</strong></td><td>후성유전 리프로그래밍, 세놀리틱, 자가포식</td><td>ER-100(임상 1상), Calico, Retro 등 8번 섹션</td></tr>
           <tr><td><strong>표준화</strong></td><td>한의학 표준, AI·로봇·피지컬AI 표준</td><td>6번 통합 관리 섹션 참조</td></tr>
         </tbody>
       </table>
@@ -625,14 +633,15 @@
     <!-- 3. 히스토리 아카이브 -->
     <div class="sec-head" id="archive">
       <h2><span class="sec-num">3</span>히스토리 아카이브</h2>
-      <p class="sec-desc">2026-12-31 기준 총 11건 (노화·한의·재활 6건 · 월드모델·돌봄로봇 5건)</p>
+      <p class="sec-desc">2026-12-31 기준 총 14건 (노화·한의·재활 6건 · 월드모델·돌봄로봇 5건 · 노화치료·임상 3건)</p>
     </div>
 
     <div class="toolbar">
       <div class="filter-tabs" role="tablist" aria-label="아카이브 분야 필터">
-        <button class="filter-btn active" type="button" data-filter="all">전체 11</button>
+        <button class="filter-btn active" type="button" data-filter="all">전체 14</button>
         <button class="filter-btn" type="button" data-filter="aging">노화·한의·재활 6</button>
         <button class="filter-btn" type="button" data-filter="world">월드모델·돌봄로봇 5</button>
+        <button class="filter-btn" type="button" data-filter="therapy">노화치료·임상 3</button>
       </div>
       <div class="toolbar-right">
         <div class="search-box">
@@ -722,6 +731,24 @@
             <td><div class="badges"><span class="badge badge-teal">한의·경혈</span><span class="badge badge-indigo">체화 헬스케어</span></div></td>
             <td><div class="archive-row-title">HMR-1 — VLM 기반 계층형 경혈 마사지 로봇</div><div class="archive-row-sub">arXiv:2603.08817 · MedMassage-12K · 경혈 위치 파악 IoU=0.5 81.42% (GPT-4o 0.07%)</div></td>
             <td><a class="btn-link" href="https://arxiv.org/abs/2603.08817" target="_blank" rel="noopener">arXiv ↗</a></td>
+          </tr>
+          <tr class="archive-row" data-group="therapy">
+            <td class="date-tag">2026-06-09</td>
+            <td><div class="badges"><span class="badge badge-green">임상 1상</span><span class="badge badge-slate">리프로그래밍</span></div></td>
+            <td><div class="archive-row-title">Life Biosciences (Sinclair 공동창업) ER-100 첫 환자 투여</div><div class="archive-row-sub">NCT07290244 · OAG·NAION 대상 OSK 부분 후성유전 리프로그래밍 · 18명 목표 · 일차 완료 예상 2027-05</div></td>
+            <td><a class="btn-link" href="https://clinicaltrials.gov/study/NCT07290244" target="_blank" rel="noopener">임상 ↗</a></td>
+          </tr>
+          <tr class="archive-row" data-group="therapy">
+            <td class="date-tag">2026-02-17</td>
+            <td><div class="badges"><span class="badge badge-green">FDA IND 승인</span><span class="badge badge-slate">리프로그래밍</span></div></td>
+            <td><div class="archive-row-title">Nature Biotechnology — 세포 회춘 치료제 첫 인체 임상 승인</div><div class="archive-row-sub">ER-100(AAV-OSK + 독시사이클린 8주 스위치) 안전성·내약성·시기능 평가 프로그램 소개</div></td>
+            <td><a class="btn-link" href="https://www.nature.com/articles/s41587-026-03037-z" target="_blank" rel="noopener">원문 ↗</a></td>
+          </tr>
+          <tr class="archive-row" data-group="therapy">
+            <td class="date-tag">2025-12-12</td>
+            <td><div class="badges"><span class="badge badge-amber">산업 동향</span><span class="badge badge-slate">노화치료</span></div></td>
+            <td><div class="archive-row-title">Calico Life Sciences — AbbVie 협업 이후 독자 임상 전환</div><div class="archive-row-sub">Nature Reviews Drug Discovery · 5개 임상 후보·약 20개 전임상 파이프라인 축적 후 독자 진행</div></td>
+            <td><a class="btn-link" href="https://www.nature.com/articles/d41573-025-00205-9" target="_blank" rel="noopener">원문 ↗</a></td>
           </tr>
         </tbody>
       </table>
@@ -848,9 +875,105 @@
       </table>
     </div>
 
-    <!-- 7. 피지컬AI · 로봇 월드모델 · 돌봄 서비스 -->
+    <!-- 7. 노인 노화 표준 지표 -->
+    <div class="sec-head" id="aging-metrics">
+      <h2><span class="sec-num">7</span>노인 노화 표준 지표</h2>
+      <p class="sec-desc">개별 영역 도구는 국제 표준화돼 있으나, 다영역 회복·유지를 합산하는 통합 표준은 아직 연구 단계입니다.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>표준 도구 / 기구</th><th>측정 영역 · 기준</th><th>현재 위치 · 한계</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>WHO ICOPE (내재역량 5영역)</strong></td>
+            <td>인지 · 이동성 · 활력 · 감각(시/청) · 심리(우울)</td>
+            <td>국제 권고 선별 틀. 단, 5영역 <strong>통합 합산 점수 계산법</strong>은 연구마다 달라 미통일</td>
+          </tr>
+          <tr>
+            <td><strong>Fried 노쇠 표현형 (5항목)</strong></td>
+            <td>체중감소 · 피로 · 악력저하 · 보행속도 저하 · 신체활동 감소 (1~2개 전노쇠 / 3개↑ 노쇠)</td>
+            <td>ICFSR 국제 가이드라인 권고 대표 신체 노쇠 임상 진단 기준</td>
+          </tr>
+          <tr>
+            <td><strong>Clinical Frailty Scale (CFS)</strong></td>
+            <td>1단계(매우 건강) ~ 9단계(임종기) 그림·문장 척도</td>
+            <td>ICHOM 권장 표준. 빠른 선별에 강점, 관찰자 주관 개입 가능성</td>
+          </tr>
+          <tr>
+            <td><strong>AWGS 2019 (아시아 근감소증)</strong></td>
+            <td>5회 의자 일어서기 ≥12초, 아시아인 기준 악력·보행속도·근육량 절단값</td>
+            <td>아시아 고령자 대상 구체적 수치 기준 제공 (근육량 없는 데이터에서는 '근력 저하'로 구분 표기)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <p><strong>연구 시사점:</strong> 개별 측정 도구와 노쇠 판정 기준은 이미 존재하지만, <strong>여러 기능을 결합해 '회복이 지속되는지' 판정하는 통합 기준</strong>은 아직 국제 표준으로 정립되지 않았습니다.</p>
+    </div>
+
+    <!-- 8. 노화치료 · 역노화 연구 기관 & 진행 현황 -->
+    <div class="sec-head" id="longevity-tx">
+      <h2><span class="sec-num">8</span>노화치료 · 역노화 연구 기관 &amp; 진행 현황</h2>
+      <p class="sec-desc">후성유전 리프로그래밍·자가포식·세놀리틱 등 주요 연구팀·기업의 현재 단계(2026-12 기준)를 추적합니다.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>기관 / 연구팀</th><th>핵심 전략 · 파이프라인</th><th>진행 단계</th><th>비고 · 출처</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Harvard (David Sinclair)<br>Life Biosciences</strong></td>
+            <td><strong>ER-100</strong> — AAV 기반 OSK(OCT4·SOX2·KLF4) 부분 후성유전 리프로그래밍 (OAG·NAION)</td>
+            <td><span class="badge badge-green">임상 1상 투여 중</span></td>
+            <td>2026-01 FDA IND 승인 · 2026-06 첫 환자 투여 완료 (일차 완료 예상 2027-05) · <a href="https://clinicaltrials.gov/study/NCT07290244" target="_blank" rel="noopener">NCT07290244 ↗</a></td>
+          </tr>
+          <tr>
+            <td><strong>Calico Life Sciences</strong><br>(Alphabet 계열)</td>
+            <td>노화·연관질환 신약 — ABBV-CLS-628(ADPKD), Fosigotifator(VWM), ABBV-CLS-484(항암)</td>
+            <td><span class="badge badge-green">임상 1~2상</span></td>
+            <td>AbbVie 협업 이후 독자 진행 전환 · <a href="https://www.calicolabs.com/clinical-trials/" target="_blank" rel="noopener">임상 목록 ↗</a></td>
+          </tr>
+          <tr>
+            <td><strong>Retro Biosciences</strong></td>
+            <td><strong>RTR242</strong>(자가포식 활성, 알츠하이머 표적) + AI 기반 리프로그래밍</td>
+            <td><span class="badge badge-amber">임상 1상 / 전임상</span></td>
+            <td>RTR242 인체 임상 개시, OpenAI 협업 리프로그래밍 효율 개선 발표(2025-08) · <a href="https://thelongevityinitiative.org/2026/01/business-2025-bets-biotech-bust/" target="_blank" rel="noopener">요약 ↗</a></td>
+          </tr>
+          <tr>
+            <td><strong>Altos Labs</strong></td>
+            <td>세포 회복력(resilience) · 후성유전 리프로그래밍 기초·중개 연구</td>
+            <td><span class="badge badge-indigo">기초·전임상</span></td>
+            <td>대규모 연구자본($5B 규모) 기반, 정식 임상 진입 전 단계</td>
+          </tr>
+          <tr>
+            <td><strong>NewLimit</strong></td>
+            <td>노화 세포를 되돌리는 리프로그래밍 유전자 조합 탐색</td>
+            <td><span class="badge badge-indigo">전임상 탐색</span></td>
+            <td>시리즈 B $1.3억 유치(2025), 인체 임상까지 약 2년 소요 언급</td>
+          </tr>
+          <tr>
+            <td><strong>Shift Biosciences</strong><br>(영국)</td>
+            <td>머신러닝 기반 안전·고효율 리프로그래밍 인자 발굴</td>
+            <td><span class="badge badge-indigo">동물실험 초기</span></td>
+            <td>비교적 초기 전임상 단계 · <a href="https://www.technologyreview.com/2026/01/27/1131796/the-first-human-test-of-a-rejuvenation-method-will-begin-shortly/" target="_blank" rel="noopener">MIT TR ↗</a></td>
+          </tr>
+          <tr>
+            <td><strong>Unity Biotechnology</strong><br>(참고: 철수 사례)</td>
+            <td>세놀리틱(노화세포 제거제) 개발</td>
+            <td><span class="badge badge-rose">2025-09 철수</span></td>
+            <td>상업화 난항으로 종료 — 노화치료 중개·임상 난이도를 보여주는 대표 사례</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lead">위 단계는 2026년 12월 기준 공개 발표·ClinicalTrials.gov 등록 현황을 요약한 것이며, 임상 효능 확정을 의미하지 않습니다.</p>
+
+    <!-- 9. 피지컬AI · 로봇 월드모델 · 돌봄 서비스 -->
     <div class="sec-head" id="physical">
-      <h2><span class="sec-num">7</span>피지컬AI · 로봇 월드모델 · 돌봄 서비스</h2>
+      <h2><span class="sec-num">9</span>피지컬AI · 로봇 월드모델 · 돌봄 서비스</h2>
       <p class="sec-desc">로봇의 두뇌 역할을 하는 월드모델 구조와 고령자 돌봄·의료서비스 적용 축입니다.</p>
     </div>
 
@@ -888,18 +1011,18 @@
       <article class="card"><div class="badges"><span class="badge badge-slate">평가</span></div><h3>효과 평가 틀</h3><p>현장 적용성, 비용, 유지관리, 안전사고, 인력 대체·보완 정도를 기록.</p></article>
     </div>
 
-    <!-- 8. 월별 누적 기록 양식 -->
+    <!-- 10. 월별 누적 기록 양식 -->
     <div class="sec-head" id="template">
-      <h2><span class="sec-num">8</span>월별 누적 기록 양식</h2>
+      <h2><span class="sec-num">10</span>월별 누적 기록 양식</h2>
     </div>
     <div class="callout">
       <p><strong>공통 항목:</strong> 날짜 / 카테고리 / 제목 / 기관·저자 / 연구 유형·상태 / 핵심 수치 / 출처 / 원문 링크 / 다음 확인 시점</p>
       <p>표준화 기록은 기구·표준번호·카테고리·제개정 단계를, 피지컬AI·월드모델 기록은 아키텍처·대상 환경·안전 지표·공개 여부를 추가로 남깁니다.</p>
     </div>
 
-    <!-- 9. 의과학 유명 출처 전체 목록 -->
+    <!-- 11. 의과학 유명 출처 전체 목록 -->
     <div class="sec-head" id="allsources">
-      <h2><span class="sec-num">9</span>의과학 유명 출처 전체 목록</h2>
+      <h2><span class="sec-num">11</span>의과학 유명 출처 전체 목록</h2>
       <p class="sec-desc">기록 시 PMID·PMCID·DOI·NCT·arXiv 번호 등 식별자를 함께 남깁니다.</p>
     </div>
 
